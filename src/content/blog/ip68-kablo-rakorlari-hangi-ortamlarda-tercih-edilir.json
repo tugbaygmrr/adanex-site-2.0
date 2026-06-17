@@ -1,0 +1,41 @@
+{
+  "slug": "ip68-kablo-rakorlari-hangi-ortamlarda-tercih-edilir",
+  "title": "IP68 Kablo Rakorları Hangi Ortamlarda Tercih Edilir?",
+  "date": "2026-02-17",
+  "category": "Kablo Rakoru",
+  "excerpt": "IP68 kablo rakorları suya, neme ve kimyasala maruz endüstriyel alanlar ile dış mekan ve patlayıcı ortamlarda güvenli koruma sağlar; tercih kriterleri bu yazıda.",
+  "readingMinutes": 3,
+  "heroImage": "/blog/kablo-blog-1-scaled.webp",
+  "blocks": [
+    { "type": "p", "text": "IP68 sınıfı rakorlar kritik ortamlarda güven verir ancak doğru uygulama yöntemi şarttır. Proje ekipleri ekipman ömrünü uzatmak ister ancak yanlış aksesuar seçimi ciddi risk doğurur. Tasarım aşamasında koruma sınıfı belirlenir ancak gerçek performansı montaj kalitesi belirler." },
+    { "type": "h2", "text": "IP68 Koruma Sınıfı Ne Anlama Gelir?" },
+    { "type": "p", "text": "IP68 sınıfı toza karşı tam koruma sağlarken su altında da dayanım sunar. IP kodu iki haneli yapı taşır ve her rakam farklı test kriterini temsil eder. Birinci rakam katı cisim korumasını gösterirken ikinci rakam sıvı temasını ifade eder. Sekiz değeri sürekli su altında çalışma kapasitesini belirtir ancak üretici test süresi değişebilir." },
+    { "type": "p", "text": "Rakor gövdesi yüksek mukavemet sunarken malzeme seçimi ortam kimyasına göre belirlenir. Paslanmaz çelik, pirinç veya poliamid seçenekleri bulunur ve her biri farklı avantaj sunar." },
+    { "type": "h2", "text": "Suya ve Neme Maruz Kalan Endüstriyel Alanlar" },
+    { "type": "p", "text": "IP68 kablo rakorları suya maruz kalan alanlarda güvenle tercih edilir:" },
+    { "type": "ul", "items": [
+      "Atık su arıtma tesisleri yoğun nem barındırır",
+      "Pompa istasyonları su sıçramasına maruz kalır",
+      "Deniz kıyısındaki tesisler tuzlu buhar içerir",
+      "Gemi makineleri titreşim üretir",
+      "Su altı aydınlatma sistemleri sürekli basınç altında çalışır",
+      "Tarımsal sulama sistemleri açık alanda kurulur",
+      "Açık saha panoları hava koşullarına maruz kalır"
+    ] },
+    { "type": "h2", "text": "Kimyasal ve Zorlu Üretim Ortamları" },
+    { "type": "p", "text": "Kimyasal üretim tesisleri agresif buhar içerir ve ekipman dayanıklı olmalıdır. Asit veya solvent buharı metal yüzeyi etkilerken doğru alaşım uzun ömür sağlar. Gıda üretim alanları sık yıkama gerektirir ancak hijyen standartları korunmalıdır. Tozlu üretim hatları partikül barındırır ve iç devre korunmalıdır." },
+    { "type": "h2", "text": "Dış Mekan ve Altyapı Uygulamaları" },
+    { "type": "p", "text": "Dış mekan projeleri iklim etkisine açık olur ancak elektrik sistemi stabil kalmalıdır:" },
+    { "type": "ul", "items": [
+      "Enerji nakil kutuları yağmur altında bulunur",
+      "Güneş enerjisi santralleri geniş araziye yayılır",
+      "Rüzgar türbinleri yüksek irtifada çalışır",
+      "Karasal telekom altyapısı açık alanda yer alır",
+      "Yol aydınlatma sistemleri sürekli dış ortamda kalır",
+      "Metro ve tünel projeleri nemli atmosfer oluşturur",
+      "Yer altı kablo galerileri su baskını riski taşır"
+    ] },
+    { "type": "h2", "text": "Patlayıcı Ortamlar ve Güvenlik Gereksinimi" },
+    { "type": "p", "text": "Patlayıcı gaz içeren sahalar özel önlem gerektirir ve standart ürün yeterli olmaz. Ex-proof ekipman sertifikalı olur ancak aksesuar uyumu şarttır. IP68 rakor su geçirmez yapı sunarken ex koruma ayrı sertifika gerektirir. Güvenlik uzmanı saha denetimi yapar ve standart dışı ürün kullanımına izin vermez." }
+  ]
+}

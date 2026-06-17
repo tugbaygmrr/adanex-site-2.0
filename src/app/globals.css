@@ -2,25 +2,206 @@
 
 :root {
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #46515c;
+  /* --font-inter, --font-montserrat → next/font (layout.tsx) */
+
+  /* Marka — adanex.com.tr */
+  --brand-yellow: #ffc600;
+  --brand-cyan: #01acd3;
+  --brand-yellow-dark: #e6b200;
+  --brand-cyan-light: #8bc3d6;
+  --brand-navy: #2c3e50;
+  --brand-navy-mid: #384b5f;
+  --brand-text: #46515c;
+  --brand-heading: #2c3e50;
+  --brand-link: #778c9a;
+  --brand-link-hover: #f65f12;
+  --brand-bg-alt: #f2f4f5;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-brand-yellow: var(--brand-yellow);
+  --color-brand-cyan: var(--brand-cyan);
+  --color-brand-navy: var(--brand-navy);
+  --color-brand-heading: var(--brand-heading);
+  --color-brand-link: var(--brand-link);
+  --color-brand-link-hover: var(--brand-link-hover);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-montserrat), ui-sans-serif, system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/*
+ * Yatay taşma koruması — dekoratif mutlak konumlu katmanlar (HUD, parçacıklar,
+ * yörünge düğümleri) mobilde sayfayı yana kaydırıp içeriği sağa kaydırabiliyordu.
+ * `overflow-x: clip`, `hidden`'ın aksine kaydırma konteyneri OLUŞTURMAZ; bu yüzden
+ * `position: sticky` (hero, featured-scroll, explosive-env) bozulmadan çalışır.
+ */
+html {
+  overflow-x: clip;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  font-feature-settings: "kern" 1, "liga" 1, "calt" 1;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+
+@layer base {
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-heading);
+    color: var(--brand-heading);
+    letter-spacing: -0.02em;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Hero — kurumsal HUD / mühendislik arayüzü animasyonları             */
+/* ------------------------------------------------------------------ */
+@keyframes adx-grid-drift {
+  from { background-position: 0 0; }
+  to { background-position: 52px 52px; }
+}
+@keyframes adx-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+@keyframes adx-float-slow {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+@keyframes adx-float-soft {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+@keyframes adx-sheen {
+  0% { transform: translateX(-160%) skewX(-20deg); }
+  55%, 100% { transform: translateX(360%) skewX(-20deg); }
+}
+@keyframes adx-spin-slow { to { transform: rotate(360deg); } }
+@keyframes adx-spin-rev { to { transform: rotate(-360deg); } }
+@keyframes adx-pulse-ring {
+  0% { transform: scale(0.82); opacity: 0.5; }
+  70% { opacity: 0; }
+  100% { transform: scale(1.65); opacity: 0; }
+}
+@keyframes adx-dash { to { stroke-dashoffset: -240; } }
+@keyframes adx-scan {
+  0% { transform: translateY(0); opacity: 0; }
+  8% { opacity: 0.9; }
+  92% { opacity: 0.9; }
+  100% { transform: translateY(78vh); opacity: 0; }
+}
+@keyframes adx-particle {
+  0% { transform: translateY(0) scale(1); opacity: 0; }
+  12% { opacity: 0.85; }
+  100% { transform: translateY(-130px) scale(0.35); opacity: 0; }
+}
+@keyframes adx-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.2; }
+}
+
+.adx-anim-grid { animation: adx-grid-drift 16s linear infinite; }
+.adx-anim-float { animation: adx-float 6s ease-in-out infinite; }
+.adx-anim-float-slow { animation: adx-float-slow 9s ease-in-out infinite; }
+.adx-anim-float-soft { animation: adx-float-soft 8s ease-in-out infinite; }
+.adx-anim-sheen { animation: adx-sheen 5.5s ease-in-out infinite; }
+.adx-anim-spin-slow { animation: adx-spin-slow 26s linear infinite; }
+.adx-anim-spin-rev { animation: adx-spin-rev 34s linear infinite; }
+.adx-anim-pulse-ring { animation: adx-pulse-ring 3.6s ease-out infinite; }
+.adx-anim-dash { stroke-dasharray: 5 11; animation: adx-dash 5s linear infinite; }
+.adx-anim-scan { animation: adx-scan 8s ease-in-out infinite; }
+.adx-anim-particle { animation: adx-particle linear infinite; }
+.adx-anim-blink { animation: adx-blink 2.4s ease-in-out infinite; }
+
+
+@media (prefers-reduced-motion: reduce) {
+  .adx-anim-grid,
+  .adx-anim-float,
+  .adx-anim-float-slow,
+  .adx-anim-float-soft,
+  .adx-anim-sheen,
+  .adx-anim-spin-slow,
+  .adx-anim-spin-rev,
+  .adx-anim-pulse-ring,
+  .adx-anim-dash,
+  .adx-anim-scan,
+  .adx-anim-particle,
+  .adx-anim-blink,
+  .adx-anim-float-tiny,
+  .adx-anim-sway {
+    animation: none !important;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Editorial blog — scrapbook / luxury magazine yüzeyleri              */
+/* ------------------------------------------------------------------ */
+
+/* İnce kağıt dokusu — fractal noise overlay (premium baskı hissi) */
+.adx-paper {
+  background-color: #ffffff;
+  background-image:
+    radial-gradient(circle at 18% 12%, rgba(7, 29, 73, 0.025), transparent 38%),
+    radial-gradient(circle at 84% 86%, rgba(7, 29, 73, 0.022), transparent 42%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+}
+
+/* Mavi kopya (blueprint) ızgara */
+.adx-blueprint {
+  background-image:
+    linear-gradient(rgba(7, 29, 73, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(7, 29, 73, 0.06) 1px, transparent 1px),
+    linear-gradient(rgba(7, 29, 73, 0.11) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(7, 29, 73, 0.11) 1px, transparent 1px);
+  background-size: 24px 24px, 24px 24px, 120px 120px, 120px 120px;
+}
+
+/* Defter — çizgili kağıt + kırmızı kenar marjı */
+.adx-notebook {
+  background-color: #fffdf7;
+  background-image:
+    linear-gradient(to bottom, transparent 31px, rgba(7, 29, 73, 0.12) 32px),
+    linear-gradient(90deg, transparent 0, transparent 54px, rgba(214, 69, 65, 0.35) 55px, transparent 56px);
+  background-size: 100% 32px, 100% 100%;
+}
+
+/* Maskeleme bandı (washi tape) — yarı saydam, dokulu */
+.adx-tape {
+  background-image:
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.18) 0 6px, transparent 6px 12px);
+  box-shadow: 0 1px 2px rgba(7, 29, 73, 0.12);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent),
+    linear-gradient(#000, #000);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent),
+    linear-gradient(#000, #000);
+  mask-composite: intersect;
+}
+
+@keyframes adx-float-tiny {
+  0%, 100% { transform: translateY(0) rotate(var(--adx-rot, 0deg)); }
+  50% { transform: translateY(-5px) rotate(var(--adx-rot, 0deg)); }
+}
+@keyframes adx-sway {
+  0%, 100% { transform: rotate(calc(var(--adx-rot, 0deg) - 1.2deg)); }
+  50% { transform: rotate(calc(var(--adx-rot, 0deg) + 1.2deg)); }
+}
+.adx-anim-float-tiny { animation: adx-float-tiny 7s ease-in-out infinite; }
+.adx-anim-sway { animation: adx-sway 6s ease-in-out infinite; transform-origin: top center; }
+
+/* Ekran dışı bölümleri boyamadan/animasyondan çıkar — uzun sayfada scroll akıcılığı */
+.adx-cv {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 760px;
 }

@@ -39,3 +39,12 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# local scratch / source media (deployed copies live under public/)
+_chk_*.py
+_verify.py
+_post.py
+_err.txt
+_v5_dark.png
+/kling_*.mp4
+/Meshy_*.glb
